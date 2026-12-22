@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="zh-CN">
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>音屿 · 音乐播放器</title>
+  <link rel="stylesheet" href="style.css" />
+  <body>
+    <aside>
+      <div class="brand">
+        <span><i data-i="AudioLines"></i></span>音屿
+      </div>
+      <nav></nav>
+    </aside>
+    <main>
+      <header>
+        <button class="mobile" title="菜单" id="menu">
+          <i data-i="Menu"></i>
+        </button>
+        <form id="search">
+          <i data-i="Search"></i
+          ><input
+            type="search"
+            placeholder="搜索歌曲、歌手、专辑"
+            maxlength="120"
+            aria-label="搜索歌曲、歌手、专辑"
+          /><kbd>/</kbd>
+        </form>
+        <button class="pill" id="import">
+          <i data-i="Upload"></i>导入音频
+        </button>
+        <button class="pill primary" id="mic"><i data-i="Mic"></i>录音</button>
+      </header>
+      <section id="hero">
+        <div class="label"><i data-i="Headphones"></i> 每日精选</div>
+        <h1></h1>
+        <p></p>
+        <div class="flex">
+          <button class="pill" id="listen"></button
+          ><button class="round" id="like" title="喜欢"></button>
+        </div>
+        <div id="slides"></div>
+      </section>
+      <div class="heading">
+        <h2></h2>
+        <button id="all" class="pill"><i data-i="Play"></i>播放全部</button
+        ><button id="change"></button>
+      </div>
+      <div class="flex" id="styles" hidden>
+        <button class="pill" data-term="">DJ 混音</button>
+        <button class="pill" data-term="DJ set">现场串烧</button>
+        <button class="pill" data-term="Deep House">Deep House</button>
+        <button class="pill" data-term="Techno">Techno</button>
+        <button class="pill" data-term="Trance">Trance</button>
+        <button class="pill" data-term="EDM remix">EDM</button>
+      </div>
+      <div id="status"></div>
+      <section id="tracks"></section>
+    </main>
+    <footer>
+      <div id="now" class="flex"></div>
+      <div id="player">
+        <div class="flex controls">
+          <button title="随机播放" id="shuffle">
+            <i data-i="Shuffle"></i>
+          </button>
+          <button title="上一首" id="prev"><i data-i="SkipBack"></i></button>
+          <button title="播放" id="play" class="primary round"></button>
+          <button title="下一首" id="next"><i data-i="SkipForward"></i></button>
+          <button title="列表循环" id="repeat"><i data-i="Repeat"></i></button>
+        </div>
+        <div class="flex seek">
+          <time>00:00</time
+          ><input
+            aria-label="播放进度"
+            type="range"
+            id="seek"
+            value="0"
+            max="1"
+            step="any"
+          /><time>00:00</time>
+        </div>
+      </div>
+      <div class="flex utilities">
+        <button id="mute" title="静音"></button
+        ><input
+          aria-label="音量"
+          type="range"
+          id="volume"
+          value=".8"
+          max="1"
+          step=".01"
+        />
+        <button id="cut" title="剪辑当前音频"><i data-i="Scissors"></i></button>
+        <button id="queue" title="播放队列"><i data-i="ListMusic"></i></button>
+      </div>
+    </footer>
+    <input hidden type="file" accept="audio/*" multiple id="files" />
+    <dialog></dialog>
+    <div id="toast" role="status"></div>
+    <script src="icons.js"></script>
+    <script src="catalog.js"></script>
+    <script src="app.js"></script>
+    <script src="studio.js"></script>
+  </body>
+</html>
